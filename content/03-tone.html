@@ -1,0 +1,73 @@
+<!--META
+{
+ "page_id":"PAGE-004","url":"/tone-generator/","type":"tool","parent":"/",
+ "title":"Online Tone Generator – Any Frequency, 20 Hz to 20 kHz",
+ "description":"Free online tone generator: play any frequency from 20 Hz to 20,000 Hz as a sine, square, sawtooth or triangle wave. Presets for 165 Hz speaker cleaning.",
+ "h1":"Online Tone Generator","nav_title":"Tone generator","app_name":"Online tone generator",
+ "card":"Any frequency from 20 Hz to 20 kHz, with four waveforms.",
+ "tagline":"Pick a frequency and a waveform and press Play. Change the note while it plays.",
+ "intro":"Need one exact note, for testing a speaker, trying a different cleaning frequency or checking what your ears can hear? This generator plays any frequency you choose, live, in your browser.",
+ "quick_answer":"Drag the slider or type a frequency in hertz, choose a waveform and press Play tone. Use ×2 and ÷2 to jump an octave, and the 165 Hz preset if you want the speaker cleaning note.",
+ "toc":false,
+ "faq":[
+  {"q":"Which frequency is best for cleaning a speaker?","a":"<p>165 Hz is the usual choice for water. If your speaker responds better slightly higher or lower, try 150 to 250 Hz here. For a ready-made routine with timing and pulse modes, use the <a href=\"/\">water eject tool</a>.</p>"},
+  {"q":"What is the difference between the waveforms?","a":"<p>A sine wave is a pure single note. Square, sawtooth and triangle waves add overtones at higher frequencies, so they sound buzzier and seem louder at the same volume. Use sine for testing and hearing checks.</p>"},
+  {"q":"Why can't I hear very low or very high tones?","a":"<p>Phone and laptop speakers are small and play little below about 200 Hz. At the top, many adults stop hearing somewhere below 20 kHz, and the limit drops with age. Silence at the extremes is usually normal.</p>"},
+  {"q":"Can high frequencies hurt my hearing?","a":"<p>Any loud sound can. Keep the volume moderate, especially with headphones, and stop if a tone is uncomfortable or makes your ears ring.</p>"}
+ ],
+ "related":["/","/speaker-test/","/speaker-dust-cleaner/"]
+}
+META-->
+<!--TOOL-->
+<form class="tool" data-tone onsubmit="return false" aria-label="Tone generator">
+ <p class="freq-read" aria-live="polite"><span>165</span><small>Hz</small></p>
+ <label class="sr-only" for="fslider">Frequency slider</label>
+ <input id="fslider" type="range" name="fslider" min="0" max="1000" step="1" value="300">
+ <div class="row">
+  <button type="button" class="btn" data-step="d2" aria-label="Half the frequency (one octave down)">÷2</button>
+  <button type="button" class="btn" data-step="-1" aria-label="Minus 1 hertz">−1</button>
+  <label class="sr-only" for="freq">Frequency in hertz</label>
+  <input id="freq" class="num" type="number" name="freq" min="20" max="20000" step="0.1" value="165" inputmode="decimal">
+  <button type="button" class="btn" data-step="1" aria-label="Plus 1 hertz">+1</button>
+  <button type="button" class="btn" data-step="x2" aria-label="Double the frequency (one octave up)">×2</button>
+ </div>
+ <div class="row">
+  <button type="button" class="btn" data-preset="165">165 Hz</button>
+  <button type="button" class="btn" data-preset="440">440 Hz</button>
+  <button type="button" class="btn" data-preset="1000">1 kHz</button>
+  <label class="sr-only" for="wave">Waveform</label>
+  <select id="wave" class="num" name="wave"><option value="sine">Sine</option><option value="square">Square</option><option value="sawtooth">Sawtooth</option><option value="triangle">Triangle</option></select>
+ </div>
+ <div class="controls">
+  <label class="range">Volume <input type="range" name="volume" min="0.02" max="1" step="0.02" value="0.5"></label>
+  <button type="button" class="btn primary" data-toggle aria-pressed="false">Play tone</button>
+ </div>
+ <p class="status" role="status" aria-live="polite"></p>
+</form>
+<!--/TOOL-->
+
+<section aria-labelledby="useful-frequencies">
+<h2 id="useful-frequencies">Useful frequencies for speaker checks</h2>
+<table>
+<caption>Handy notes and what they are good for</caption>
+<thead><tr><th scope="col">Frequency</th><th scope="col">Use</th></tr></thead>
+<tbody>
+<tr><td>100–250 Hz</td><td>Low notes that move a speaker cone a long way; the range water eject tones use, with 165 Hz the common pick</td></tr>
+<tr><td>440 Hz</td><td>The note A above middle C, a clear reference tone for checking that a speaker plays at all</td></tr>
+<tr><td>1,000 Hz</td><td>A standard test tone; easy to hear on any speaker</td></tr>
+<tr><td>2–10 kHz</td><td>High notes where a muffled or blocked speaker loses the most detail</td></tr>
+<tr><td>Above 15 kHz</td><td>A quick check of your own hearing range; many adults hear little up here</td></tr>
+</tbody>
+</table>
+<p>To check each side of a stereo pair, the <a href="/speaker-test/">speaker test</a> plays sound on one channel at a time. For loose dust, the <a href="/speaker-dust-cleaner/">dust cleaner</a> runs a timed low and high sweep for you.</p>
+</section>
+
+<section aria-labelledby="how-to-use-tone">
+<h2 id="how-to-use-tone">How to use the tone generator</h2>
+<ol class="steps">
+ <li><strong>Set the volume slider low</strong> before you press Play, especially with headphones.</li>
+ <li><strong>Choose a frequency.</strong> The slider covers 20 Hz to 20 kHz on a log scale, so each part of the bar spans a similar musical range. Type a value for an exact note.</li>
+ <li><strong>Pick a waveform.</strong> Sine is the cleanest; the others add buzz.</li>
+ <li><strong>Press Play tone.</strong> Change the frequency or waveform while it plays; the note glides without clicks. Press Stop tone to end it.</li>
+</ol>
+</section>

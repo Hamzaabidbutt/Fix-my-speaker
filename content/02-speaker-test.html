@@ -1,0 +1,67 @@
+<!--META
+{
+ "page_id":"PAGE-003","url":"/speaker-test/","type":"tool","parent":"/",
+ "title":"Speaker Test – Left and Right Sound Test Online",
+ "description":"Free online speaker test: play a tone, noise or sweep on the left, right or both speakers to check for silent, swapped, muffled or rattling sound.",
+ "h1":"Speaker Test: Left and Right Sound Check","nav_title":"Speaker test","app_name":"Left and right speaker test",
+ "card":"Play sound on the left, right or both sides to check the result.",
+ "tagline":"Tap a side to play sound only there. Use it after cleaning, or to check headphones, laptops and Bluetooth speakers.",
+ "intro":"Cleaned the speaker and not sure it worked, or one side sounds quieter than the other? This test plays sound on one channel at a time so you can hear exactly which speaker has the problem.",
+ "quick_answer":"Pick a test sound, then tap Left, Both and Right in turn. Each button should play only from that side; silence, a swap or buzzing on one side points to that speaker, a balance setting or a connection.",
+ "toc":false,
+ "faq":[
+  {"q":"Why do I hear the Left sound from both sides on my phone?","a":"<p>Many phones have only one loudspeaker, or mix stereo to mono in portrait mode. Turn the phone sideways and play again. If it still sounds the same from both ends, the phone is playing mono, which is normal for single-speaker phones.</p>"},
+  {"q":"Which end of my phone is the left speaker?","a":"<p>On phones with stereo speakers, the channels follow how you hold the phone in landscape. Usually the bottom speaker and the earpiece at the top form the pair, and they swap when you rotate the phone the other way.</p>"},
+  {"q":"Left and right are swapped. How do I fix it?","a":"<p>For headphones, check you are wearing them the right way round. For desktop or laptop speakers, swap the cables or the speaker positions. On a phone, rotate it 180 degrees in landscape.</p>"},
+  {"q":"One side is quieter. Is the speaker damaged?","a":"<p>Not always. First check the balance setting: on iPhone under Settings, Accessibility, Audio and Visual, and on Samsung under Settings, Accessibility, Hearing enhancements, Left/right sound balance. Then clean the quieter grille. If both are fine and one side stays weak, it may need repair.</p>"}
+ ],
+ "related":["/","/guides/phone-speaker-muffled/","/guides/laptop-speakers-not-working/"]
+}
+META-->
+<!--TOOL-->
+<form class="tool" data-speaker-test onsubmit="return false" aria-label="Speaker test">
+ <fieldset>
+  <legend>Test sound</legend>
+  <div class="seg">
+   <label><input type="radio" name="signal" value="tone" checked><span>Tone<small>440 Hz</small></span></label>
+   <label><input type="radio" name="signal" value="noise"><span>Noise<small>soft rumble</small></span></label>
+   <label><input type="radio" name="signal" value="sweep"><span>Sweep<small>50 Hz – 15 kHz</small></span></label>
+  </div>
+ </fieldset>
+ <div class="lr">
+  <button type="button" class="btn" data-pan="-1" data-name="the left side" aria-pressed="false">◀ Left<small>left only</small></button>
+  <button type="button" class="btn" data-pan="0" data-name="both sides" aria-pressed="false">Both<small>centre</small></button>
+  <button type="button" class="btn" data-pan="1" data-name="the right side" aria-pressed="false">Right ▶<small>right only</small></button>
+ </div>
+ <div class="controls">
+  <label class="range">Volume <input type="range" name="volume" min="0.05" max="1" step="0.05" value="0.6"></label>
+ </div>
+ <p class="status" role="status" aria-live="polite">Tap a side to start. Tap it again to stop.</p>
+ <p class="hint">Start at a low volume with headphones.</p>
+</form>
+<!--/TOOL-->
+
+<section aria-labelledby="read-results">
+<h2 id="read-results">How to read the results</h2>
+<table>
+<caption>What each result usually means</caption>
+<thead><tr><th scope="col">You hear</th><th scope="col">Likely cause</th><th scope="col">Try</th></tr></thead>
+<tbody>
+<tr><td>Nothing on one side</td><td>Blocked or failed speaker, a balance setting pushed to one side, or a loose cable</td><td>Check balance settings, clean the grille, reseat cables</td></tr>
+<tr><td>Left plays on the right</td><td>Swapped channels or a rotated phone</td><td>Turn headphones round, swap cables, rotate the phone</td></tr>
+<tr><td>Both sides identical for every button</td><td>Mono output, common on single-speaker phones and some Bluetooth speakers</td><td>Normal; turn the phone sideways to check for stereo</td></tr>
+<tr><td>Muffled on one side only</td><td>Water or dust in that grille</td><td>Run the <a href="/">water eject tool</a> or the <a href="/speaker-dust-cleaner/">dust cleaner</a></td></tr>
+<tr><td>Buzz or rattle during the sweep at one point</td><td>Something loose near the speaker, or a damaged cone</td><td>Remove the case; if it continues, have it checked</td></tr>
+</tbody>
+</table>
+</section>
+
+<section aria-labelledby="which-sound">
+<h2 id="which-sound">Which test sound to use</h2>
+<ul>
+ <li><strong>Tone (440 Hz):</strong> a clear single note that makes it easy to tell which side is playing.</li>
+ <li><strong>Noise:</strong> a soft, wide-band rumble that makes a muffled side easy to hear, because missing high notes stand out.</li>
+ <li><strong>Sweep:</strong> rises from 50 Hz to 15 kHz every 8 seconds. Listen for rattles or a sudden drop at one point. Small phone speakers play very little below about 200 Hz, so a quiet start is normal.</li>
+</ul>
+<p>For a specific frequency, use the <a href="/tone-generator/">tone generator</a>. If a laptop or computer gives no sound at all, the problem is often the output device or a driver rather than the speaker; see <a href="/guides/laptop-speakers-not-working/">laptop speakers not working</a>.</p>
+</section>

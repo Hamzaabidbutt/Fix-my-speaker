@@ -1,0 +1,75 @@
+<!--META
+{
+ "page_id":"PAGE-012","url":"/guides/laptop-speakers-not-working/","type":"article","parent":"/guides/",
+ "title":"Laptop Speakers Not Working or Crackling? How to Fix",
+ "description":"Laptop speakers silent or crackling? Fix the output device, audio enhancements, drivers and sound format on Windows 11, plus Mac sound settings and cleaning.",
+ "h1":"Laptop Speakers Not Working or Crackling? How to Fix Them","nav_title":"Laptop speakers not working",
+ "card":"Windows and Mac fixes for silent or crackling speakers.",
+ "thumb":"laptop-speakers-not-working.webp","thumb_alt":"Dark title card reading Laptop Speakers Not Working beside a speaker icon with green sound waves",
+ "intro":"Laptop speakers fail silently far more often because of an output setting or a driver than because the speaker broke. These steps start with the quick checks and end with the fixes for crackling sound on Windows 11 and macOS.",
+ "quick_answer":"Make sure the laptop is not muted and that the built-in speakers are the selected output, then run the audio troubleshooter. For crackling on Windows, turn off Audio enhancements, then update or roll back the audio driver and try a different Default Format. Run a speaker test to see whether one side has failed.",
+ "published":"2026-12-23","modified":"2026-12-23",
+ "faq":[
+  {"q":"Why are my laptop speakers crackling?","a":"<p>The usual causes are audio enhancements, a faulty or newly updated driver, a sample rate the speakers do not handle well, or high system load. If the crackle is present at every volume in every app, including during the speaker test sweep, the speaker itself may be damaged.</p>"},
+  {"q":"Headphones work but the laptop speakers don't. Why?","a":"<p>The headphones are probably still selected as the output, or the speaker device is disabled. Select the speakers in the sound settings, and on Windows check the Playback tab under More sound settings to make sure the speaker device is enabled.</p>"},
+  {"q":"Can I use the water eject tool on a laptop?","a":"<p>Only for a small splash near the speaker holes once the laptop has been turned off, wiped and left to dry. If liquid went into the keyboard or vents, switch the laptop off right away and get it checked before playing anything.</p>"},
+  {"q":"How do I test left and right laptop speakers?","a":"<p>Use the <a href=\"/speaker-test/\">online speaker test</a>. Press Left, then Right, and listen for silence, a swap or a rattle on one side.</p>"}
+ ],
+ "related":["/speaker-test/","/tone-generator/","/guides/phone-speaker-muffled/","/"]
+}
+META-->
+<section aria-labelledby="quick-checks">
+<h2 id="quick-checks">Quick checks first</h2>
+<ul>
+ <li>Press the mute or volume-up key on the keyboard, and check the volume of the app you are using.</li>
+ <li>Unplug headphones and turn off Bluetooth, so the laptop is not sending sound elsewhere.</li>
+ <li>Restart the laptop. A restart reloads the audio driver and services.</li>
+ <li>Play the <a href="/speaker-test/">speaker test</a> to see whether one side, both sides or nothing is playing.</li>
+</ul>
+</section>
+
+<section aria-labelledby="windows-output">
+<h2 id="windows-output">Windows 11: choose the right output and run the troubleshooter</h2>
+<ol class="steps">
+ <li><strong>Pick the output.</strong> Select the speaker icon on the taskbar, then the arrow next to the volume slider, and choose the laptop's speakers.</li>
+ <li><strong>Set it as default.</strong> Go to <strong>Start › Settings › System › Sound</strong> and select the speakers under Output.</li>
+ <li><strong>Run the audio troubleshooter.</strong> Microsoft offers it through the Get Help app, or at <strong>Settings › System › Troubleshoot › Other troubleshooters</strong> › Audio › Run.</li>
+ <li><strong>Make sure the device is enabled.</strong> In <strong>Settings › System › Sound › More sound settings</strong>, open the Playback tab, select the speakers, choose Properties, and set Device usage to <strong>Use this device (enable)</strong>.</li>
+</ol>
+</section>
+
+<section aria-labelledby="crackling">
+<h2 id="crackling">Windows 11: fix crackling or distorted sound</h2>
+<p>Work through these in order and test after each:</p>
+<ol class="steps">
+ <li><strong>Turn off audio enhancements.</strong> Settings › Sound › select your speakers › Advanced settings › set <strong>Audio enhancements</strong> to Off.</li>
+ <li><strong>Change the audio format.</strong> In Control Panel › Hardware and Sound › Sound, right-click the default device › Properties › Advanced, and try a different <strong>Default Format</strong>.</li>
+ <li><strong>Update the driver.</strong> Open Device Manager › Sound, video and game controllers › right-click the audio device › Update driver › Search automatically.</li>
+ <li><strong>Roll back if it started after an update.</strong> In the device's Properties › Driver tab, choose Roll Back Driver.</li>
+ <li><strong>Reinstall or try the generic driver.</strong> Uninstall the device (ticking the option to remove the driver) and restart, or pick the generic High Definition Audio Device driver from the list. If none of this helps, install the latest audio driver from your laptop maker's support site.</li>
+ <li><strong>Restart the audio services.</strong> Open Services and restart Windows Audio and Windows Audio Endpoint Builder.</li>
+</ol>
+<p>These steps follow Microsoft's own troubleshooting order for sound problems in Windows.</p>
+</section>
+
+<section aria-labelledby="mac">
+<h2 id="mac">On a MacBook</h2>
+<ol class="steps">
+ <li>Open <strong>System Settings › Sound</strong> and, under Output, select the built-in speakers. Make sure Mute is off and the output volume is up.</li>
+ <li>Disconnect headphones, AirPods and any external display or dock that has its own audio, then check the output again.</li>
+ <li>Restart the Mac. This also restarts the Mac's audio service.</li>
+ <li>Install any available macOS update from <strong>System Settings › General › Software Update</strong>.</li>
+ <li>If one side is silent or rattles during the <a href="/speaker-test/">speaker test</a> sweep, contact Apple or an authorised repair provider.</li>
+</ol>
+</section>
+
+<section aria-labelledby="dust-liquid">
+<h2 id="dust-liquid">Dust and spills on laptop speakers</h2>
+<p>Laptop speaker grilles sit along the keyboard edge, the sides or the underside, so dust and crumbs build up there. Brush them gently with a soft, dry brush with the laptop switched off. For a small splash near the grille, turn the laptop off, wipe it and let it dry; once it is fully dry, the <a href="/">water eject tone</a> can help clear what is left in the grille. If liquid went into the keyboard or vents, keep it off and get it checked, because sound cannot reach the inside.</p>
+<p>To try a particular frequency while you check for rattles, use the <a href="/tone-generator/">tone generator</a>.</p>
+</section>
+
+<section aria-labelledby="hardware">
+<h2 id="hardware">When the speaker is broken</h2>
+<p>Buzzing on every sound, at every volume, with every driver, or one side completely silent in the left and right test while headphones work, means the speaker or its cable is faulty. That needs a repair. Until then, headphones or an external speaker will work normally.</p>
+</section>
