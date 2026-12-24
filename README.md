@@ -40,11 +40,11 @@ Heading font: Space Grotesk (SIL Open Font License, see `static/fonts/OFL-SpaceG
 
 ## GitHub Pages preview
 
-`docs/` holds a preview copy for GitHub Pages at `https://hamzaabidbutt.github.io/fix-my-speaker/`. It is built for that sub-path and every page is `noindex`, so Google will not index it in place of your real domain. To refresh it after changes:
+`docs/` holds a preview copy for GitHub Pages at `https://hamzaabidbutt.github.io/Fix-my-speaker/`. It is built for that sub-path and every page is `noindex`, so Google will not index it in place of your real domain. To refresh it after changes:
 
 ```bash
 python3 build.py
-python3 make_preview.py public docs /fix-my-speaker/
+python3 make_preview.py public docs /Fix-my-speaker/
 ```
 
 In the repo's Settings › Pages, set Source to "Deploy from a branch", Branch `main`, folder `/docs`.

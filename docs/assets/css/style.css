@@ -1,5 +1,5 @@
 /* Fix My Speaker — site styles */
-@font-face{font-family:"Space Grotesk";src:url(/fix-my-speaker/assets/fonts/space-grotesk-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(/Fix-my-speaker/assets/fonts/space-grotesk-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
   --ink:#0a1120;--ink-2:#111a2e;--ink-3:#1b2742;
   --aqua:#22d3ee;--aqua-2:#0891b2;--aqua-soft:#e6f9fd;
