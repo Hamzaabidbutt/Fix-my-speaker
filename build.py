@@ -243,7 +243,7 @@ def render(p, by_url):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="/">{LOGO}<span>{esc(NAME)}</span></a>
+<a class="brand" href="/"><img src="/assets/img/fix-my-speaker-logo.svg" alt="{esc(NAME)}" width="210" height="100"></a>
 <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav id="site-nav" class="site-nav" aria-label="Main"><ul>{navl}</ul></nav>
 </div></header>
@@ -253,7 +253,7 @@ def render(p, by_url):
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="/">{LOGO}<span>{esc(NAME)}</span></a><p>Free browser tools that play cleaning tones to help push water and dust out of phone, tablet and laptop speakers. Nothing to install, and no sound or data leaves your device.</p></div>
+<div><a class="brand" href="/"><img src="/assets/img/fix-my-speaker-logo.svg" alt="{esc(NAME)}" width="210" height="100" loading="lazy"></a><p>Free browser tools that play cleaning tones to help push water and dust out of phone, tablet and laptop speakers. Nothing to install, and no sound or data leaves your device.</p></div>
 <div><p class="fh">Tools</p><ul><li><a href="/">Water eject tool</a></li><li><a href="/speaker-dust-cleaner/">Dust cleaner</a></li><li><a href="/speaker-test/">Speaker test</a></li><li><a href="/tone-generator/">Tone generator</a></li></ul></div>
 <div><p class="fh">Guides</p><ul><li><a href="/guides/how-to-get-water-out-of-phone-speaker/">Water in speaker</a></li><li><a href="/guides/phone-speaker-muffled/">Muffled speaker</a></li><li><a href="/guides/dropped-phone-in-water/">Phone in water</a></li><li><a href="/guides/">All guides</a></li></ul></div>
 <div><p class="fh">Site</p><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul></div>
