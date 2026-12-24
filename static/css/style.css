@@ -257,3 +257,4 @@ input[type=range]{width:100%;accent-color:var(--aqua)}
 .snd-dl svg{width:16px;height:16px}
 @media (max-width:520px){.snd{flex-wrap:wrap;align-items:flex-start}.snd-body{flex-basis:calc(100% - 62px)}.snd-dl{margin-left:62px}}
 [hidden]{display:none!important}
+.snd-silent .snd-meta{color:#b45309}
