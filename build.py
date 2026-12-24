@@ -23,6 +23,20 @@ NAV = [("/", "Water Eject"), ("/speaker-dust-cleaner/", "Dust Cleaner"), ("/spea
        ("/tone-generator/", "Tone Generator"), ("/guides/", "Guides")]
 
 
+TOOLS = [("/", "Water Eject", '<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/>'),
+         ("/speaker-dust-cleaner/", "Dust Cleaner", '<path d="M4 20l7-7M14 4l6 6-8 8-6-6zM16 13l2 2"/>'),
+         ("/speaker-test/", "Speaker Test", '<path d="M3 10v4h4l5 4V6L7 10H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>'),
+         ("/tone-generator/", "Tone Generator", '<path d="M2 12h3l3-7 4 14 4-10 2 3h4"/>')]
+
+
+def tool_switch(current):
+    items = []
+    for u, t, icon in TOOLS:
+        cur = ' aria-current="page"' if u == current else ""
+        items.append(f'<li><a href="{u}"{cur}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{icon}</svg><span>{t}</span></a></li>')
+    return f'<nav class="tool-switch" aria-label="Speaker tools"><ul>{"".join(items)}</ul></nav>'
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -160,7 +174,7 @@ def render(p, by_url):
         date_line = f'<p class="meta-line">By the {esc(NAME)} team · Updated <time datetime="{d}">{datetime.date.fromisoformat(d).strftime("%B %-d, %Y")}</time></p>'
     if p["type"] == "tool":
         main = (f'<section class="{"hero" if p["url"] == "/" else "tool-band"}"><div class="wrap">{crumbs_markup if p["url"] != "/" else ""}'
-                f'<h1>{esc(p["h1"])}</h1><p class="tagline">{p.get("tagline", "")}</p>{p["tool"]}</div></section>'
+                f'<h1>{esc(p["h1"])}</h1><p class="tagline">{p.get("tagline", "")}</p>{re.sub(r"(<form[^>]*>)", lambda m: m.group(1) + tool_switch(p["url"]), p["tool"], count=1)}</div></section>'
                 f'<div class="content"><article class="narrow">{intro}{qa}{toc}{p["body"]}{faq_html(p.get("faq"))}{related_html(p, by_url)}</article></div>')
     else:
         fig = ""
