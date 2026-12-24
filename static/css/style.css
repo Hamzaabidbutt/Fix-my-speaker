@@ -224,3 +224,18 @@ input[type=range]{width:100%;accent-color:var(--aqua)}
 .badges li{margin:0;font-size:.82rem;font-weight:600;color:#cdf6fd;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);border-radius:999px;padding:5px 12px}
 .badges li::before{content:"✓";margin-right:6px;color:var(--aqua)}
 @media (max-width:520px){.hero .tagline{font-size:.98rem}}
+/* install app */
+.install-row{max-width:620px;margin:16px auto 0;text-align:center}
+.install-btn{padding:12px 20px;font-size:1rem;background:rgba(255,255,255,.08);border-color:rgba(34,211,238,.45)}
+.install-btn svg{width:18px;height:18px;color:var(--aqua)}
+.install-note{margin:8px 0 0;font-size:.85rem;color:#8ea0bf}
+.ios-steps{display:inline-block;text-align:left;margin:10px auto 0;padding:10px 14px 10px 32px;background:rgba(255,255,255,.05);border-radius:12px;color:#d4def0;font-size:.9rem}
+.install-banner{position:sticky;top:64px;z-index:45;background:linear-gradient(90deg,#0e7490,#0891b2);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:slidein .35s ease-out}
+.install-banner .wrap{display:flex;align-items:center;gap:12px;min-height:58px;padding-top:8px;padding-bottom:8px}
+.install-banner .ib-icon svg{width:34px;height:34px;display:block}
+.install-banner p{margin:0;flex:1;line-height:1.25;font-size:.92rem}
+.install-banner .ib-sub{display:block;font-size:.8rem;color:#cffafe}
+.install-banner .btn.primary{background:#fff;border-color:#fff;color:#05222b;padding:8px 14px}
+.ib-close{background:none;border:0;color:#e0faff;font-size:1.6rem;line-height:1;padding:4px 6px;cursor:pointer}
+@keyframes slidein{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+[hidden]{display:none!important}

@@ -322,3 +322,49 @@
     setFreq(165);
   }
 })();
+
+/* ---------- install this app (PWA) ---------- */
+(function () {
+  "use strict";
+  var KEY = "fms-install-dismissed", DAYS = 14;
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  if (standalone) return;
+  var ua = navigator.userAgent || "";
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var banner = document.querySelector("[data-install-banner]");
+  var rows = document.querySelectorAll("[data-install-row]");
+  var deferred = null;
+  function dismissedRecently() {
+    try { var t = +localStorage.getItem(KEY); return t && (Date.now() - t) < DAYS * 864e5; } catch (e) { return false; }
+  }
+  function showRows() { rows.forEach(function (r) { r.hidden = false; }); }
+  function hideAll() { rows.forEach(function (r) { r.hidden = true; }); if (banner) banner.hidden = true; }
+  function showBanner() { if (banner && !dismissedRecently()) { banner.hidden = false; document.body.classList.add("has-install-banner"); } }
+  function closeBanner() {
+    if (!banner) return; banner.hidden = true; document.body.classList.remove("has-install-banner");
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+  }
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); deferred = e; showRows(); setTimeout(showBanner, 1200);
+  });
+  window.addEventListener("appinstalled", function () { deferred = null; hideAll(); });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-install],[data-install-dismiss]");
+    if (!t) return;
+    if (t.hasAttribute("data-install-dismiss")) { closeBanner(); return; }
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function (c) { if (c && c.outcome === "accepted") hideAll(); else closeBanner(); deferred = null; });
+    } else if (isIOS) {
+      var row = document.querySelector("[data-install-row]");
+      var steps = row && row.querySelector(".ios-steps");
+      if (steps) { steps.hidden = false; row.hidden = false; row.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      closeBanner();
+    }
+  });
+  if (isIOS) {
+    showRows();
+    if (banner) { var sub = banner.querySelector(".ib-sub"); if (sub) sub.textContent = "Tap Share, then Add to Home Screen."; var ib = banner.querySelector("[data-install]"); if (ib) ib.textContent = "How?"; }
+    setTimeout(showBanner, 1200);
+  }
+})();

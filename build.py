@@ -36,6 +36,21 @@ def tool_thumb(p):
             f'title="{esc(p.get("thumb_title", p["h1"]))}" width="768" height="401" loading="lazy" decoding="async"></figure>')
 
 
+INSTALL_ROW = ('<div class="install-row" data-install-row hidden>'
+               '<button type="button" class="btn install-btn" data-install>'
+               '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'
+               'Install this app</button>'
+               '<p class="install-note">Add Fix My Speaker to your home screen and open it in one tap next time.</p>'
+               '<ol class="ios-steps" hidden><li>Tap the <strong>Share</strong> button in Safari.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol></div>')
+
+INSTALL_BANNER = ('<div class="install-banner" data-install-banner role="region" aria-label="Install the app" hidden><div class="wrap">'
+                  '<span class="ib-icon" aria-hidden="true">' + LOGO + '</span>'
+                  '<p><strong>Install Fix My Speaker</strong><span class="ib-sub">Free app for your home screen, one tap to clean your speaker.</span></p>'
+                  '<button type="button" class="btn primary" data-install>Install</button>'
+                  '<button type="button" class="ib-close" data-install-dismiss aria-label="Not now">×</button>'
+                  '</div></div>')
+
+
 def badges_html(p):
     if not p.get("badges"):
         return ""
@@ -187,7 +202,7 @@ def render(p, by_url):
         date_line = f'<p class="meta-line">By the {esc(NAME)} team · Updated <time datetime="{d}">{datetime.date.fromisoformat(d).strftime("%B %-d, %Y")}</time></p>'
     if p["type"] == "tool":
         main = (f'<section class="{"hero" if p["url"] == "/" else "tool-band"}"><div class="wrap">{crumbs_markup if p["url"] != "/" else ""}'
-                f'<h1>{esc(p["h1"])}</h1><p class="tagline">{p.get("tagline", "")}</p>{badges_html(p)}{re.sub(r"(<form[^>]*>)", lambda m: m.group(1) + tool_switch(p["url"]), p["tool"], count=1)}</div></section>'
+                f'<h1>{esc(p["h1"])}</h1><p class="tagline">{p.get("tagline", "")}</p>{badges_html(p)}{re.sub(r"(<form[^>]*>)", lambda m: m.group(1) + tool_switch(p["url"]), p["tool"], count=1)}{INSTALL_ROW}</div></section>'
                 f'<div class="content"><article class="narrow">{intro}{qa}{tool_thumb(p)}{toc}{p["body"]}{faq_html(p.get("faq"))}{related_html(p, by_url)}</article></div>')
     else:
         fig = ""
@@ -232,6 +247,7 @@ def render(p, by_url):
 <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav id="site-nav" class="site-nav" aria-label="Main"><ul>{navl}</ul></nav>
 </div></header>
+{INSTALL_BANNER}
 <main id="main">
 {main}
 </main>
