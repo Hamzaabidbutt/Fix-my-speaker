@@ -256,5 +256,10 @@ input[type=range]{width:100%;accent-color:var(--aqua)}
 .snd-dl:hover{background:#0a1120;color:#fff}
 .snd-dl svg{width:16px;height:16px}
 @media (max-width:520px){.snd{flex-wrap:wrap;align-items:flex-start}.snd-body{flex-basis:calc(100% - 62px)}.snd-dl{margin-left:62px}}
-[hidden]{display:none!important}
 .snd-silent .snd-meta{color:#b45309}
+/* guide cards with featured image */
+.card.has-img{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.card.has-img img{display:block;width:100%;height:auto;aspect-ratio:768/401;object-fit:cover;background:var(--paper);border-bottom:1px solid var(--line)}
+.card.has-img b{margin:14px 16px 4px}
+.card.has-img span{display:block;margin:0 16px 16px}
+[hidden]{display:none!important}
