@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fix-my-speaker",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

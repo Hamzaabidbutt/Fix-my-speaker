@@ -19,6 +19,8 @@ python3 build.py
 
 The finished site is in `public/`. Upload the **contents** of `public/` to the root of any static host (Hostinger, Cloudflare Pages, Netlify, GitHub Pages, Nginx/Apache). Then submit `https://yourdomain/sitemap.xml` in Google Search Console.
 
+**Cloudflare Workers:** `wrangler.jsonc` serves `public/` as static assets with no build step. Leave the build command empty and keep the deploy command `npx wrangler deploy`.
+
 Until `site_url` is changed, canonical, sitemap and schema URLs point to `https://example.com`, and the build prints a warning.
 
 ## Project layout
