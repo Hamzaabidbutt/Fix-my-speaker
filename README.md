@@ -37,3 +37,14 @@ public/         built site (committed so it can be uploaded as is)
 Each file in `content/` starts with a `<!--META {...} META-->` block (URL, title, description, H1, intro, Quick Answer, FAQ, related pages). The FAQ in the meta block is shown on the page and also written to the FAQPage schema, so they always match. Run `python3 build.py` after any change; it reports broken internal links, outbound links, orphan pages and title/description lengths.
 
 Heading font: Space Grotesk (SIL Open Font License, see `static/fonts/OFL-SpaceGrotesk.txt`).
+
+## GitHub Pages preview
+
+`docs/` holds a preview copy for GitHub Pages at `https://hamzaabidbutt.github.io/fix-my-speaker/`. It is built for that sub-path and every page is `noindex`, so Google will not index it in place of your real domain. To refresh it after changes:
+
+```bash
+python3 build.py
+python3 make_preview.py public docs /fix-my-speaker/
+```
+
+In the repo's Settings › Pages, set Source to "Deploy from a branch", Branch `main`, folder `/docs`.
