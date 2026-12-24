@@ -29,6 +29,19 @@ TOOLS = [("/", "Water Eject", '<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-
          ("/tone-generator/", "Tone Generator", '<path d="M2 12h3l3-7 4 14 4-10 2 3h4"/>')]
 
 
+def tool_thumb(p):
+    if not p.get("thumb"):
+        return ""
+    return (f'<figure class="thumb"><img src="/assets/img/{p["thumb"]}" alt="{esc(p["thumb_alt"])}" '
+            f'title="{esc(p.get("thumb_title", p["h1"]))}" width="768" height="401" loading="lazy" decoding="async"></figure>')
+
+
+def badges_html(p):
+    if not p.get("badges"):
+        return ""
+    return '<ul class="badges">' + "".join(f"<li>{esc(x)}</li>" for x in p["badges"]) + "</ul>"
+
+
 def tool_switch(current):
     items = []
     for u, t, icon in TOOLS:
@@ -174,8 +187,8 @@ def render(p, by_url):
         date_line = f'<p class="meta-line">By the {esc(NAME)} team · Updated <time datetime="{d}">{datetime.date.fromisoformat(d).strftime("%B %-d, %Y")}</time></p>'
     if p["type"] == "tool":
         main = (f'<section class="{"hero" if p["url"] == "/" else "tool-band"}"><div class="wrap">{crumbs_markup if p["url"] != "/" else ""}'
-                f'<h1>{esc(p["h1"])}</h1><p class="tagline">{p.get("tagline", "")}</p>{re.sub(r"(<form[^>]*>)", lambda m: m.group(1) + tool_switch(p["url"]), p["tool"], count=1)}</div></section>'
-                f'<div class="content"><article class="narrow">{intro}{qa}{toc}{p["body"]}{faq_html(p.get("faq"))}{related_html(p, by_url)}</article></div>')
+                f'<h1>{esc(p["h1"])}</h1><p class="tagline">{p.get("tagline", "")}</p>{badges_html(p)}{re.sub(r"(<form[^>]*>)", lambda m: m.group(1) + tool_switch(p["url"]), p["tool"], count=1)}</div></section>'
+                f'<div class="content"><article class="narrow">{intro}{qa}{tool_thumb(p)}{toc}{p["body"]}{faq_html(p.get("faq"))}{related_html(p, by_url)}</article></div>')
     else:
         fig = ""
         if thumb:
