@@ -196,6 +196,7 @@
       osc.start(t0); osc.stop(t0 + total + 0.3);
       fadeTo(parseFloat(vol.value), 0.12);
       running = true; startAt = performance.now(); stageIdx = -1; msgIdx = 0; lastMsgAt = 0;
+      try { document.dispatchEvent(new Event("fms:tool-start")); } catch (e) {}
       if (done) done.hidden = true;
       drawStages(pattern);
       cleaner.classList.add("running");
@@ -231,6 +232,7 @@
       if (e.target.name === "mode") { drawStages(curPattern()); say(readyText()); }
     });
     document.addEventListener("visibilitychange", function () { if (document.hidden && running) stop(false); });
+    document.addEventListener("fms:sample-play", function () { if (running) stop(false); });
     function readyText() {
       return curPattern() === "dust" ? "Ready. Turn the volume up, point the speaker down and press Start."
         : "Ready. Volume up, case off, speaker facing down, then press Start.";
@@ -367,4 +369,35 @@
     if (banner) { var sub = banner.querySelector(".ib-sub"); if (sub) sub.textContent = "Tap Share, then Add to Home Screen."; var ib = banner.querySelector("[data-install]"); if (ib) ib.textContent = "How?"; }
     setTimeout(showBanner, 1200);
   }
+})();
+
+/* ---------- downloadable sounds: play one at a time ---------- */
+(function () {
+  "use strict";
+  var items = document.querySelectorAll("[data-sound]");
+  if (!items.length) return;
+  var current = null;
+  function setState(li, playing) {
+    var b = li.querySelector(".snd-play"), name = li.querySelector("b").textContent;
+    li.classList.toggle("playing", playing);
+    b.setAttribute("aria-pressed", playing ? "true" : "false");
+    b.setAttribute("aria-label", (playing ? "Pause " : "Play ") + name);
+  }
+  function pauseCurrent() { if (current) { current.querySelector("audio").pause(); } }
+  items.forEach(function (li) {
+    var a = li.querySelector("audio"), btn = li.querySelector(".snd-play"), bar = li.querySelector(".snd-bar i");
+    btn.addEventListener("click", function () {
+      if (!a.paused) { a.pause(); return; }
+      if (current && current !== li) pauseCurrent();
+      try { document.dispatchEvent(new Event("fms:sample-play")); } catch (e) {}
+      current = li;
+      var p = a.play(); if (p && p.catch) p.catch(function () { setState(li, false); });
+    });
+    a.addEventListener("play", function () { setState(li, true); });
+    a.addEventListener("pause", function () { setState(li, false); });
+    a.addEventListener("ended", function () { setState(li, false); a.currentTime = 0; bar.style.width = "0"; if (current === li) current = null; });
+    a.addEventListener("timeupdate", function () { if (a.duration) bar.style.width = (a.currentTime / a.duration * 100) + "%"; });
+  });
+  document.addEventListener("fms:tool-start", pauseCurrent);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) pauseCurrent(); });
 })();
