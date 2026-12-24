@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/Fix-my-speaker/apple-touch-icon.png">
 <link rel="manifest" href="/Fix-my-speaker/site.webmanifest">
 <link rel="preload" href="/Fix-my-speaker/assets/fonts/space-grotesk-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/Fix-my-speaker/assets/css/style.css?v=1">
+<link rel="stylesheet" href="/Fix-my-speaker/assets/css/style.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fixmyspeakr.com/#org","name":"Fix My Speaker","url":"https://fixmyspeakr.com/","logo":{"@type":"ImageObject","url":"https://fixmyspeakr.com/assets/img/logo-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://fixmyspeakr.com/#website","name":"Fix My Speaker","url":"https://fixmyspeakr.com/","publisher":{"@id":"https://fixmyspeakr.com/#org"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://fixmyspeakr.com/speaker-dust-cleaner/#webpage","url":"https://fixmyspeakr.com/speaker-dust-cleaner/","name":"Speaker Dust Cleaning Sound – Free Online Dust Cleaner","description":"Play a speaker dust cleaning sound that sweeps low and high frequencies to shake loose dust and lint from your phone speaker grille. Free, runs in your browser.","isPartOf":{"@id":"https://fixmyspeakr.com/#website"},"inLanguage":"en","datePublished":"2026-12-23","dateModified":"2026-12-23","breadcrumb":{"@id":"https://fixmyspeakr.com/speaker-dust-cleaner/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://fixmyspeakr.com/speaker-dust-cleaner/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fixmyspeakr.com/"},{"@type":"ListItem","position":2,"name":"Dust cleaner","item":"https://fixmyspeakr.com/speaker-dust-cleaner/"}]},{"@type":"WebApplication","@id":"https://fixmyspeakr.com/speaker-dust-cleaner/#app","name":"Speaker dust cleaning sound","url":"https://fixmyspeakr.com/speaker-dust-cleaner/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires a browser with the Web Audio API","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Play a speaker dust cleaning sound that sweeps low and high frequencies to shake loose dust and lint from your phone speaker grille. Free, runs in your browser.","publisher":{"@id":"https://fixmyspeakr.com/#org"}},{"@type":"FAQPage","@id":"https://fixmyspeakr.com/speaker-dust-cleaner/#faq","mainEntity":[{"@type":"Question","name":"Can sound remove dust from a phone speaker?","acceptedAnswer":{"@type":"Answer","text":"It can shake loose dust and fluff that sit lightly on or behind the mesh. It cannot lift packed lint, sticky grime or skin oil, which hold on too tightly. For those, use a soft brush or putty as shown in how to clean a phone speaker ."}},{"@type":"Question","name":"Why does the dust sound include high frequencies?","acceptedAnswer":{"@type":"Answer","text":"Low notes make the speaker cone move far, which pushes air through the grille. High notes make it move very fast in short strokes. Dust particles are light, so the mix of both motions gives them more chances to come loose than one steady tone."}},{"@type":"Question","name":"Is the high part of the sweep safe for my ears?","acceptedAnswer":{"@type":"Answer","text":"It is loud and sharp at full volume. Hold the phone away from your ears while it plays, never run it through earbuds you are wearing, and lower the volume slider if it is uncomfortable."}},{"@type":"Question","name":"How often should I run the dust cleaner?","acceptedAnswer":{"@type":"Answer","text":"When the sound starts to get dull, or after the phone has spent time in a dusty bag or pocket. A monthly run is plenty for most people. If you need it often, check whether the case lip is collecting dust at the grille."}},{"@type":"Question","name":"Should I use this or the water eject tool?","acceptedAnswer":{"@type":"Answer","text":"Use the water eject tool after any contact with liquid. Use this page for dust, sand and lint. If you are not sure, run the water tool first, because water can turn dust into paste."}}]}]}</script>
 
 </head>
@@ -35,6 +35,7 @@
  <div class="dial">
   <canvas aria-hidden="true"></canvas>
   <svg class="ring" viewBox="0 0 230 230" aria-hidden="true"><circle class="track" cx="115" cy="115" r="104" fill="none" stroke-width="8"/><circle class="bar" cx="115" cy="115" r="104" fill="none" stroke-width="8" stroke-linecap="round"/></svg>
+  <span class="drops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
   <button type="button" class="play" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19h8l11-9v28l-11-9H8z" fill="currentColor"/><path d="M32 17c3 2 4.5 4.5 4.5 7s-1.5 5-4.5 7M37 12c5 3.5 7 7.5 7 12s-2 8.5-7 12" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="label">Start</span><span class="time">1:00</span></button>
  </div>
  <fieldset>
@@ -45,12 +46,26 @@
    <label><input type="radio" name="length" value="120"><span>2 min</span></label>
   </div>
  </fieldset>
+ <div class="runbox">
+  <div class="pmeta"><span class="hz" aria-label="Current frequency">100 Hz – 10 kHz</span><span class="pct">0%</span></div>
+  <div class="pbar" role="progressbar" aria-label="Cleaning progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+  <ol class="stages" aria-label="Cleaning stages"></ol>
+  <p class="status" role="status" aria-live="polite"></p>
+ </div>
+ <div class="done-card" hidden>
+  <p class="done-h">Run <span class="runs">1</span> complete. Now check the sound.</p>
+  <ol>
+   <li>Wipe the speaker grille with a dry, lint-free cloth.</li>
+   <li>Play a song or video you know well and listen.</li>
+   <li>Still dull? Run it again, then let the phone air dry for a few hours.</li>
+  </ol>
+  <div class="row"><button type="button" class="btn primary" data-run-again>Run again</button><a class="btn" href="/Fix-my-speaker/speaker-test/">Test left and right</a><a class="btn" href="/Fix-my-speaker/guides/how-to-clean-phone-speaker/">Clean it by hand</a></div>
+ </div>
  <div class="controls">
   <label class="range">Volume <input type="range" name="volume" min="0.1" max="1" step="0.05" value="0.9"></label>
   <label class="switch"><input type="checkbox" name="vibrate"> Vibrate (Android)</label>
  </div>
- <p class="status" role="status" aria-live="polite"></p>
- <ul class="checklist">
+  <ul class="checklist">
   <li><b>Case off</b>Case lips trap lint at the grille</li>
   <li><b>Speaker down</b>So loosened dust falls out</li>
   <li><b>Away from ears</b>The high sweep is sharp</li>
@@ -92,6 +107,6 @@
 </div>
 <p class="legal">© 2026 Fix My Speaker. Sound can help with water or dust near the speaker grille; it cannot repair a damaged speaker.</p>
 </div></footer>
-<script src="/Fix-my-speaker/assets/js/app.js?v=1" defer></script>
+<script src="/Fix-my-speaker/assets/js/app.js?v=2" defer></script>
 </body>
 </html>

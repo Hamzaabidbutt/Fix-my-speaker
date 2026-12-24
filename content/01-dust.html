@@ -24,6 +24,7 @@ META-->
  <div class="dial">
   <canvas aria-hidden="true"></canvas>
   <svg class="ring" viewBox="0 0 230 230" aria-hidden="true"><circle class="track" cx="115" cy="115" r="104" fill="none" stroke-width="8"/><circle class="bar" cx="115" cy="115" r="104" fill="none" stroke-width="8" stroke-linecap="round"/></svg>
+  <span class="drops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
   <button type="button" class="play" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19h8l11-9v28l-11-9H8z" fill="currentColor"/><path d="M32 17c3 2 4.5 4.5 4.5 7s-1.5 5-4.5 7M37 12c5 3.5 7 7.5 7 12s-2 8.5-7 12" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="label">Start</span><span class="time">1:00</span></button>
  </div>
  <fieldset>
@@ -34,12 +35,26 @@ META-->
    <label><input type="radio" name="length" value="120"><span>2 min</span></label>
   </div>
  </fieldset>
+ <div class="runbox">
+  <div class="pmeta"><span class="hz" aria-label="Current frequency">100 Hz – 10 kHz</span><span class="pct">0%</span></div>
+  <div class="pbar" role="progressbar" aria-label="Cleaning progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+  <ol class="stages" aria-label="Cleaning stages"></ol>
+  <p class="status" role="status" aria-live="polite"></p>
+ </div>
+ <div class="done-card" hidden>
+  <p class="done-h">Run <span class="runs">1</span> complete. Now check the sound.</p>
+  <ol>
+   <li>Wipe the speaker grille with a dry, lint-free cloth.</li>
+   <li>Play a song or video you know well and listen.</li>
+   <li>Still dull? Run it again, then let the phone air dry for a few hours.</li>
+  </ol>
+  <div class="row"><button type="button" class="btn primary" data-run-again>Run again</button><a class="btn" href="/speaker-test/">Test left and right</a><a class="btn" href="/guides/how-to-clean-phone-speaker/">Clean it by hand</a></div>
+ </div>
  <div class="controls">
   <label class="range">Volume <input type="range" name="volume" min="0.1" max="1" step="0.05" value="0.9"></label>
   <label class="switch"><input type="checkbox" name="vibrate"> Vibrate (Android)</label>
  </div>
- <p class="status" role="status" aria-live="polite"></p>
- <ul class="checklist">
+  <ul class="checklist">
   <li><b>Case off</b>Case lips trap lint at the grille</li>
   <li><b>Speaker down</b>So loosened dust falls out</li>
   <li><b>Away from ears</b>The high sweep is sharp</li>

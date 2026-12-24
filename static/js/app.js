@@ -90,6 +90,30 @@
   }
 
   // ---------- cleaner (home + dust page) ----------
+  var STAGES = {
+    water: [
+      { at: 0, name: "Warm-up", msgs: ["Starting the 165 Hz tone… keep the speaker pointing down.", "The speaker cone is starting to move. Make sure the volume is at maximum."] },
+      { at: 0.1, name: "Push water", msgs: ["Pushing water out with a steady 165 Hz tone…", "Each vibration pushes droplets toward the grille.", "You may feel a light buzz in your hand. That is normal.", "Keep the phone tilted so the water can drip out."] },
+      { at: 0.6, name: "Clear drops", msgs: ["Clearing the last droplets from the speaker mesh…", "Water near the edges of the grille is moving out now.", "Hold steady, nearly done with this run."] },
+      { at: 0.9, name: "Finish", msgs: ["Finishing up… lowering the tone smoothly."] }
+    ],
+    pulse: [
+      { at: 0, name: "Warm-up", msgs: ["Starting 165 Hz pulses… speaker facing down."] },
+      { at: 0.1, name: "Pulse", msgs: ["Pulsing on and off to shake droplets loose…", "The stop-start motion breaks up water stuck to the mesh.", "Keep the volume at maximum for the strongest pulses."] },
+      { at: 0.6, name: "Shake out", msgs: ["Shaking out the remaining drops…", "Tilt the phone a little if you can see water at the grille."] },
+      { at: 0.9, name: "Finish", msgs: ["Finishing up… almost done."] }
+    ],
+    deep: [
+      { at: 0, name: "Steady 165 Hz", msgs: ["Phase 1 of 3: steady 165 Hz tone to push water out…", "Phase 1 of 3: the cone is moving at full stroke."] },
+      { at: 1 / 3, name: "Pulse", msgs: ["Phase 2 of 3: pulsing to break up clinging droplets…", "Phase 2 of 3: short bursts, short pauses."] },
+      { at: 2 / 3, name: "Sweep", msgs: ["Phase 3 of 3: sweeping 120–300 Hz to reach every spot…", "Phase 3 of 3: different notes shake different droplets."] },
+      { at: 0.95, name: "Finish", msgs: ["Finishing the deep clean…"] }
+    ],
+    dust: [
+      { at: 0, name: "Low sweep", msgs: ["Low sweep (100–300 Hz): moving air through the grille…", "Big cone movements push loose dust outward."] },
+      { at: 0.5, name: "High sweep", msgs: ["High sweep (2–10 kHz): rattling light dust and lint…", "Fast, short vibrations loosen fine particles."] }
+    ]
+  };
   var cleaner = document.querySelector("[data-cleaner]");
   if (cleaner) {
     var playBtn = cleaner.querySelector(".play");
@@ -100,9 +124,16 @@
     var vol = cleaner.querySelector("[name=volume]");
     var vib = cleaner.querySelector("[name=vibrate]");
     var scope = cleaner.querySelector("canvas");
+    var pfill = cleaner.querySelector(".pbar span");
+    var pbarEl = cleaner.querySelector(".pbar");
+    var pct = cleaner.querySelector(".pct");
+    var hzEl = cleaner.querySelector(".hz");
+    var stageList = cleaner.querySelector(".stages");
+    var done = document.querySelector(".done-card");
     var CIRC = 2 * Math.PI * 104;
     bar.style.strokeDasharray = CIRC; bar.style.strokeDashoffset = CIRC;
     var osc = null, gate = null, timer = null, vibTimer = null, startAt = 0, total = 0, running = false;
+    var pattern = "water", stageIdx = -1, msgIdx = 0, lastMsgAt = 0, runs = 0;
 
     if (vib && !("vibrate" in navigator)) {
       vib.disabled = true;
@@ -110,8 +141,25 @@
     }
     function val(name) { var el = cleaner.querySelector("[name=" + name + "]:checked"); return el ? el.value : null; }
     function fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+    function curPattern() { return cleaner.getAttribute("data-cleaner") === "dust" ? "dust" : (val("mode") || "water"); }
+    function drawStages(p) {
+      stageList.innerHTML = "";
+      STAGES[p].forEach(function (s, i) { var li = document.createElement("li"); li.textContent = s.name; li.setAttribute("data-i", i); stageList.appendChild(li); });
+    }
+    function setStage(i) {
+      stageList.querySelectorAll("li").forEach(function (li, k) {
+        li.className = k < i ? "done" : k === i ? "now" : "";
+        if (k === i) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+      });
+    }
+    function say(t) { status.textContent = t; }
+    function setProgress(f) {
+      var v = Math.round(f * 100);
+      pfill.style.width = v + "%"; pct.textContent = v + "%"; pbarEl.setAttribute("aria-valuenow", v);
+      bar.style.strokeDashoffset = CIRC * (1 - f);
+    }
 
-    function stop(done) {
+    function stop(finished) {
       if (!running) return;
       running = false;
       clearInterval(timer); clearInterval(vibTimer);
@@ -120,16 +168,25 @@
         fadeTo(0, 0.1);
         var o = osc; setTimeout(function () { try { o.stop(); o.disconnect(); } catch (e) {} }, 150);
       }
+      cleaner.classList.remove("running");
       playBtn.setAttribute("aria-pressed", "false");
-      label.textContent = done ? "Run again" : "Start";
+      label.textContent = finished ? "Run again" : "Start";
       timeEl.textContent = fmt(total);
-      bar.style.strokeDashoffset = done ? 0 : CIRC;
-      status.textContent = done ? "Done. Wipe the grille, then play some music to check the sound." : "Stopped.";
+      hzEl.textContent = pattern === "dust" ? "100 Hz – 10 kHz" : "165 Hz";
+      if (finished) {
+        runs++;
+        setProgress(1); stageList.querySelectorAll("li").forEach(function (li) { li.className = "done"; });
+        say(runs === 1 ? "Run complete. Wipe the grille, then play a song to check the sound." : "Run " + runs + " complete. If it still sounds dull, let the phone air dry for a few hours.");
+        if (done) { done.hidden = false; var rc = done.querySelector(".runs"); if (rc) rc.textContent = runs; try { done.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} }
+      } else {
+        setProgress(0); setStage(-1);
+        say("Stopped. Press Start when you are ready.");
+      }
     }
 
     function start() {
-      if (!audio()) { status.textContent = "Your browser does not support the Web Audio API. Try Chrome, Safari or Firefox."; return; }
-      var pattern = cleaner.getAttribute("data-cleaner") === "dust" ? "dust" : (val("mode") || "water");
+      if (!audio()) { say("Your browser does not support the Web Audio API. Try Chrome, Safari or Firefox."); return; }
+      pattern = curPattern();
       total = parseInt(val("length") || "60", 10);
       osc = ctx.createOscillator(); osc.type = "sine";
       gate = ctx.createGain();
@@ -138,29 +195,50 @@
       sched(pattern, osc, gate, t0, total);
       osc.start(t0); osc.stop(t0 + total + 0.3);
       fadeTo(parseFloat(vol.value), 0.12);
-      running = true; startAt = performance.now();
+      running = true; startAt = performance.now(); stageIdx = -1; msgIdx = 0; lastMsgAt = 0;
+      if (done) done.hidden = true;
+      drawStages(pattern);
+      cleaner.classList.add("running");
       playBtn.setAttribute("aria-pressed", "true");
       label.textContent = "Stop";
-      status.textContent = pattern === "dust" ? "Playing the dust sweep… keep the speaker facing down." : "Playing… keep the speaker facing down.";
       drawScope(scope, function () { return running; });
-      timer = setInterval(function () {
-        var el = (performance.now() - startAt) / 1000;
-        timeEl.textContent = fmt(total - el);
-        bar.style.strokeDashoffset = CIRC * (1 - Math.min(1, el / total));
-        if (el >= total) stop(true);
-      }, 200);
+      tick();
+      timer = setInterval(tick, 200);
       if (vib && vib.checked && navigator.vibrate) {
         navigator.vibrate(500);
         vibTimer = setInterval(function () { navigator.vibrate(500); }, 700);
       }
     }
+    function tick() {
+      var el = (performance.now() - startAt) / 1000, f = Math.min(1, el / total);
+      timeEl.textContent = fmt(total - el);
+      setProgress(f);
+      if (osc) { var hz = osc.frequency.value; hzEl.textContent = (hz >= 1000 ? (hz / 1000).toFixed(1) + " kHz" : Math.round(hz) + " Hz"); }
+      var st = STAGES[pattern], i;
+      if (pattern === "dust") i = (el % 12) < 6 ? 0 : 1;
+      else { i = 0; for (var k = 0; k < st.length; k++) if (f >= st[k].at) i = k; }
+      if (i !== stageIdx) { stageIdx = i; msgIdx = 0; lastMsgAt = el; setStage(i); say(st[i].msgs[0]); }
+      else if (el - lastMsgAt >= 4.5 && st[i].msgs.length > 1) {
+        msgIdx = (msgIdx + 1) % st[i].msgs.length; lastMsgAt = el; say(st[i].msgs[msgIdx]);
+      }
+      if (el >= total) stop(true);
+    }
     playBtn.addEventListener("click", function () { running ? stop(false) : start(); });
     vol.addEventListener("input", function () { if (running && ctx) fadeTo(parseFloat(vol.value), 0.05); });
     cleaner.addEventListener("change", function (e) {
-      if (e.target.name === "length" && !running) timeEl.textContent = fmt(parseInt(e.target.value, 10));
+      if (running) return;
+      if (e.target.name === "length") timeEl.textContent = fmt(parseInt(e.target.value, 10));
+      if (e.target.name === "mode") { drawStages(curPattern()); say(readyText()); }
     });
     document.addEventListener("visibilitychange", function () { if (document.hidden && running) stop(false); });
+    function readyText() {
+      return curPattern() === "dust" ? "Ready. Turn the volume up, point the speaker down and press Start."
+        : "Ready. Volume up, case off, speaker facing down, then press Start.";
+    }
+    var again = document.querySelector("[data-run-again]");
+    if (again) again.addEventListener("click", function () { if (!running) { window.scrollTo({ top: cleaner.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" }); start(); } });
     timeEl.textContent = fmt(parseInt(val("length") || "60", 10));
+    drawStages(curPattern()); say(readyText());
   }
 
   // ---------- speaker test ----------
